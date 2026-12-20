@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TARA 2.0 – Your Personal Financial Guardian</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  </head>
+  <body>
+    <header class="mobile-header">
+      <button
+        id="menuToggleBtn"
+        type="button"
+        class="icon-btn"
+        aria-label="Menu"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <span class="brand-badge brand-badge-lg">TARA 2.0</span>
+      <button
+        id="mobileVoiceBtn"
+        type="button"
+        class="icon-btn"
+        aria-label="Voice"
+      >
+        <i class="fa-solid fa-microphone"></i>
+      </button>
+    </header>
+
+    <div class="app-shell">
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <div>
+            <h1 class="brand-title brand-title-lg">TARA 2.0</h1>
+            <p class="brand-sub" data-i18n="slogan">
+              LEARN TODAY • SECURE TOMORROW
+            </p>
+          </div>
+          <button
+            id="closeSidebarBtn"
+            type="button"
+            class="icon-btn mobile-only"
+            aria-label="Close"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Sections">
+          <button type="button" class="nav-item active" data-page="dashboard">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span data-i18n="nav_dashboard">Dashboard</span>
+          </button>
+          <button type="button" class="nav-item" data-page="transactions">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+            <span data-i18n="nav_transactions">Transactions</span>
+          </button>
+          <button type="button" class="nav-item" data-page="transfer">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span data-i18n="nav_transfer">Demo Money Transfer</span>
+          </button>
+          <button type="button" class="nav-item" data-page="emi">
+            <i class="fa-solid fa-calculator"></i>
+            <span data-i18n="nav_emi">EMI &amp; Loans</span>
+          </button>
+          <button type="button" class="nav-item" data-page="investments">
+            <i class="fa-solid fa-seedling"></i>
+            <span data-i18n="nav_investments">Investment Centre</span>
+          </button>
+          <button type="button" class="nav-item" data-page="guardian">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span data-i18n="nav_guardian">Financial Guardian</span>
+          </button>
+          <button type="button" class="nav-item" data-page="quiz">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span data-i18n="nav_quiz">50-Level Quiz</span>
+          </button>
+          <button type="button" class="nav-item" data-page="certificate">
+            <i class="fa-solid fa-award"></i>
+            <span data-i18n="nav_certificate">Certificate</span>
+          </button>
+          <button type="button" class="nav-item" data-page="settings">
+            <i class="fa-solid fa-sliders"></i>
+            <span data-i18n="nav_settings">Senior &amp; Settings</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <div class="topbar">
+          <span class="tagline-chip" data-i18n="tagline"
+            >Your Money, Your Security, Your Smart Assistant.</span
+          >
+          <div class="topbar-controls">
+            <button id="seniorModeToggleBtn" type="button" class="btn btn-chip">
+              <i class="fa-solid fa-universal-access"></i>
+              <span data-i18n="senior_mode">Senior Mode</span>
+            </button>
+            <button
+              id="voiceCommandBtn"
+              type="button"
+              class="btn btn-gradient-cyan"
+            >
+              <i class="fa-solid fa-microphone"></i>
+              <span data-i18n="voice_cmd">Voice Command</span>
+            </button>
+            <div class="lang-switch">
+              <button
+                id="langEnBtn"
+                type="button"
+                class="lang-btn active"
+                data-lang="en"
+              >
+                EN
+              </button>
+              <button
+                id="langTeBtn"
+                type="button"
+                class="lang-btn"
+                data-lang="te"
+              >
+                తెలుగు
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="voiceBanner" class="voice-banner hidden">
+          <p id="voiceStatusText">
+            Listening... Say "TARA" followed by your command
+          </p>
+          <button id="stopVoiceBtn" type="button" class="btn btn-sm btn-danger">
+            Stop
+          </button>
+        </div>
+
+        <!-- 1. DASHBOARD -->
+        <section id="page-dashboard" class="page active">
+          <div class="page-header">
+            <div>
+              <h2 data-i18n="dash_title">Smart Financial Dashboard</h2>
+              <p class="page-subtitle senior-hide">
+                Educational overview of income, expenses, balance, monthly
+                savings, and financial health.
+              </p>
+            </div>
+            <div class="quick-actions">
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-goto="transactions"
+              >
+                <i class="fa-solid fa-plus"></i>
+                <span data-i18n="add_tx">Add Transaction</span>
+              </button>
+              <button type="button" class="btn btn-purple" data-goto="transfer">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span data-i18n="demo_transfer">Demo Transfer</span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-light"
+                data-goto="guardian"
+              >
+                <i class="fa-solid fa-shield-virus"></i>
+                <span data-i18n="scan_scam">Scan Message</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="white-card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label" data-i18n="total_income"
+                  >Total Income</span
+                >
+                <span class="kpi-icon bg-green-soft"
+                  ><i class="fa-solid fa-arrow-trend-up"></i
+                ></span>
+              </div>
+              <div class="kpi-value" id="dashTotalIncome">₹0</div>
+              <span class="kpi-foot text-green senior-hide"
+                >Demo recorded inflows</span
+              >
+            </div>
+
+            <div class="white-card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label" data-i18n="total_expenses"
+                  >Total Expenses</span
+                >
+                <span class="kpi-icon bg-red-soft"
+                  ><i class="fa-solid fa-arrow-trend-down"></i
+                ></span>
+              </div>
+              <div class="kpi-value" id="dashTotalExpenses">₹0</div>
+              <span class="kpi-foot text-red senior-hide"
+                >Demo recorded outflows</span
+              >
+            </div>
+
+            <div class="white-card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label" data-i18n="available_balance"
+                  >Available Balance</span
+                >
+                <span class="kpi-icon bg-blue-soft"
+                  ><i class="fa-solid fa-wallet"></i
+                ></span>
+              </div>
+              <div class="kpi-value" id="dashAvailableBalance">₹0</div>
+              <span class="kpi-foot text-blue senior-hide"
+                >Net demo balance</span
+              >
+            </div>
+
+            <div class="white-card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label" data-i18n="monthly_savings"
+                  >Monthly Savings</span
+                >
+                <span class="kpi-icon bg-purple-soft"
+                  ><i class="fa-solid fa-piggy-bank"></i
+                ></span>
+              </div>
+              <div class="kpi-value" id="dashMonthlySavings">₹0</div>
+              <span
+                class="kpi-foot text-purple senior-hide"
+                id="dashSavingsRate"
+                >0% savings rate</span
+              >
+            </div>
+          </div>
+
+          <div class="grid-2-1 senior-hide">
+            <div class="white-card">
+              <div class="card-header-flex">
+                <div>
+                  <h3>Financial Health Score (Demo)</h3>
+                  <span class="edu-disclaimer-badge"
+                    >Educational simulation only — not an official bank or
+                    credit rating.</span
+                  >
+                </div>
+                <div class="score-pill" id="healthScoreBadge">70 / 100</div>
+              </div>
+              <div class="health-bar-bg mt-12">
+                <div
+                  id="healthScoreBar"
+                  class="health-bar-fill"
+                  style="width: 70%"
+                ></div>
+              </div>
+              <p id="healthScoreFeedback" class="muted-text mt-8">
+                Keep expenses below income and save regularly.
+              </p>
+            </div>
+
+            <div class="white-card">
+              <h3>Savings Goal Tracker</h3>
+              <div class="flex-between mt-8">
+                <strong id="goalNameDisplay">Emergency &amp; Study Fund</strong>
+                <span id="goalPercentDisplay" class="badge-cyan">0%</span>
+              </div>
+              <div class="progress-track mt-8">
+                <div
+                  id="goalProgressBar"
+                  class="progress-fill"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <p class="small-muted mt-8">
+                <span id="goalCurrentText">₹0</span> /
+                <span id="goalTargetText">₹20,000</span>
+              </p>
+              <form id="goalUpdateForm" class="inline-form mt-12">
+                <input
+                  type="text"
+                  id="goalTitleInput"
+                  placeholder="Goal name"
+                />
+                <input
+                  type="number"
+                  id="goalTargetInput"
+                  placeholder="Target ₹"
+                  min="100"
+                />
+                <button type="submit" class="btn btn-sm btn-primary">
+                  Save
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="grid-2 senior-hide">
+            <div class="white-card">
+              <h3>Income vs Expense Chart</h3>
+              <div class="chart-container">
+                <canvas id="incomeExpenseChart"></canvas>
+              </div>
+            </div>
+            <div class="white-card">
+              <h3>Expense Category Breakdown</h3>
+              <div class="chart-container">
+                <canvas id="expenseCategoryChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2 senior-hide">
+            <div class="white-card">
+              <div class="card-header-flex">
+                <h3>Recent Transactions</h3>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-dark"
+                  data-goto="transactions"
+                >
+                  Manage All
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Description</th>
+                      <th>Category</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentTransactionsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="white-card">
+              <h3>50 / 30 / 20 Budget Guide</h3>
+              <div class="budget-bars mt-12">
+                <div class="budget-row">
+                  <div class="flex-between">
+                    <span>50% Needs</span
+                    ><strong id="budgetNeedsVal">₹0</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div
+                      class="progress-fill bg-royal"
+                      style="width: 50%"
+                    ></div>
+                  </div>
+                </div>
+                <div class="budget-row">
+                  <div class="flex-between">
+                    <span>30% Wants</span
+                    ><strong id="budgetWantsVal">₹0</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div
+                      class="progress-fill bg-purple"
+                      style="width: 30%"
+                    ></div>
+                  </div>
+                </div>
+                <div class="budget-row">
+                  <div class="flex-between">
+                    <span>20% Savings</span
+                    ><strong id="budgetSavingsVal">₹0</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div
+                      class="progress-fill bg-emerald"
+                      style="width: 20%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. TRANSACTIONS -->
+        <section id="page-transactions" class="page">
+          <div class="page-header">
+            <div>
+              <h2>Transaction Manager</h2>
+              <p class="page-subtitle">
+                Add income or expenses, search history, delete entries, print,
+                or download a PDF statement.
+              </p>
+            </div>
+            <div class="action-row">
+              <button id="exportTxPdfBtn" type="button" class="btn btn-primary">
+                <i class="fa-solid fa-file-pdf"></i> Download PDF
+              </button>
+              <button
+                id="printTxBtn"
+                type="button"
+                class="btn btn-outline-light"
+              >
+                <i class="fa-solid fa-print"></i> Print
+              </button>
+            </div>
+          </div>
+          <div class="grid-1-2">
+            <div class="white-card">
+              <h3>New Transaction</h3>
+              <form id="transactionForm" class="styled-form mt-8">
+                <div class="form-group">
+                  <label>Type</label>
+                  <div class="radio-pill-group">
+                    <label class="radio-pill"
+                      ><input
+                        type="radio"
+                        name="txType"
+                        value="income"
+                        checked
+                      /><span>Income (+)</span></label
+                    >
+                    <label class="radio-pill"
+                      ><input type="radio" name="txType" value="expense" /><span
+                        >Expense (-)</span
+                      ></label
+                    >
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="txDescription">Description</label
+                  ><input type="text" id="txDescription" required />
+                </div>
+                <div class="form-group">
+                  <label for="txCategory">Category</label>
+                  <select id="txCategory">
+                    <option value="Allowance / Salary">
+                      Allowance / Salary
+                    </option>
+                    <option value="Scholarship / Prize">
+                      Scholarship / Prize
+                    </option>
+                    <option value="Food & Groceries">
+                      Food &amp; Groceries
+                    </option>
+                    <option value="Education & Books">
+                      Education &amp; Books
+                    </option>
+                    <option value="Transport">Transport</option>
+                    <option value="Health & Medicine">
+                      Health &amp; Medicine
+                    </option>
+                    <option value="Savings">Savings</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="txAmount">Amount (₹)</label
+                    ><input
+                      type="number"
+                      id="txAmount"
+                      min="1"
+                      step="0.01"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="txDate">Date</label
+                    ><input type="date" id="txDate" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                  Review Before Saving
+                </button>
+              </form>
+              <div id="txReviewBox" class="review-confirm-box hidden">
+                <h4>Confirm Transaction</h4>
+                <div id="txReviewSummary" class="review-details"></div>
+                <div class="btn-pair mt-12">
+                  <button
+                    id="confirmSaveTxBtn"
+                    type="button"
+                    class="btn btn-success"
+                  >
+                    Confirm &amp; Save
+                  </button>
+                  <button
+                    id="cancelReviewTxBtn"
+                    type="button"
+                    class="btn btn-secondary"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="white-card">
+              <div class="card-header-flex">
+                <h3>Transaction History</h3>
+                <div class="filter-bar">
+                  <input
+                    type="search"
+                    id="txSearchInput"
+                    placeholder="Search..."
+                  />
+                  <select id="txFilterType">
+                    <option value="all">All</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Description</th>
+                      <th>Category</th>
+                      <th>Type</th>
+                      <th>Amount</th>
+                      <th>Delete</th>
+                    </tr>
+                  </thead>
+                  <tbody id="transactionsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. DEMO MONEY TRANSFER -->
+        <section id="page-transfer" class="page">
+          <div class="sim-warning-banner">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <strong
+              >SIMULATION ONLY – NO REAL MONEY TRANSFER HAPPENS HERE.</strong
+            >
+          </div>
+          <div class="grid-3">
+            <div class="white-card wallet-hero-card">
+              <span class="badge-cyan">DEMO WALLET</span>
+              <h3 class="mt-8">Simulated Balance</h3>
+              <div class="wallet-amount" id="demoWalletBalanceDisplay">
+                ₹10,000.00
+              </div>
+            </div>
+            <div class="white-card">
+              <h3>Add / Receive Demo Money</h3>
+              <form id="addWalletMoneyForm" class="styled-form mt-8">
+                <div class="form-group">
+                  <label for="addWalletAmount">Amount (₹)</label
+                  ><input
+                    type="number"
+                    id="addWalletAmount"
+                    min="50"
+                    value="1000"
+                    required
+                  />
+                </div>
+                <div class="btn-pair">
+                  <button type="submit" class="btn btn-success">
+                    Add Money</button
+                  ><button
+                    id="receiveDemoMoneyBtn"
+                    type="button"
+                    class="btn btn-primary"
+                  >
+                    Receive Demo
+                  </button>
+                </div>
+              </form>
+            </div>
+            <div class="white-card">
+              <h3>Withdraw Demo Money</h3>
+              <form id="withdrawWalletMoneyForm" class="styled-form mt-8">
+                <div class="form-group">
+                  <label for="withdrawWalletAmount">Amount (₹)</label
+                  ><input
+                    type="number"
+                    id="withdrawWalletAmount"
+                    min="50"
+                    value="500"
+                    required
+                  />
+                </div>
+                <button type="submit" class="btn btn-warning btn-block">
+                  Withdraw Demo
+                </button>
+              </form>
+            </div>
+          </div>
+          <div class="grid-2 mt-20">
+            <div class="white-card">
+              <h3>Send Demo Money</h3>
+              <form id="demoTransferForm" class="styled-form mt-8">
+                <div class="form-group">
+                  <label for="recipientName">Recipient Name</label
+                  ><input type="text" id="recipientName" required />
+                </div>
+                <div class="form-group">
+                  <label for="recipientUpi">Demo UPI ID / Phone</label
+                  ><input type="text" id="recipientUpi" required />
+                </div>
+                <div class="form-group">
+                  <label for="transferAmount">Amount (₹)</label
+                  ><input
+                    type="number"
+                    id="transferAmount"
+                    min="1"
+                    value="250"
+                    required
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                  Review &amp; Confirm Transfer
+                </button>
+              </form>
+            </div>
+            <div class="white-card">
+              <h3>Confirmation &amp; Digital Receipt</h3>
+              <div id="transferIdleState" class="empty-stage">
+                <p>Enter transfer details and review.</p>
+              </div>
+              <div id="transferPreviewStage" class="review-confirm-box hidden">
+                <div id="transferPreviewDetails" class="review-details"></div>
+                <div class="btn-pair mt-12">
+                  <button
+                    id="confirmDemoTransferBtn"
+                    type="button"
+                    class="btn btn-success"
+                  >
+                    Confirm &amp; Send Demo
+                  </button>
+                  <button
+                    id="cancelDemoTransferBtn"
+                    type="button"
+                    class="btn btn-secondary"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+              <div id="transferResultStage" class="receipt-card hidden">
+                <div id="receiptStatusBanner" class="receipt-status success">
+                  DEMO RECEIPT
+                </div>
+                <div id="receiptBody" class="receipt-body"></div>
+                <button
+                  id="newDemoTransferBtn"
+                  type="button"
+                  class="btn btn-primary btn-block mt-12"
+                >
+                  New Demo Transfer
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="white-card mt-20">
+            <h3>Demo Wallet History</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Time</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="walletHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. EMI & LOANS -->
+        <section id="page-emi" class="page">
+          <div class="loan-tabs mb-16">
+            <button type="button" class="loan-tab active" data-loantype="home">
+              Home Loan
+            </button>
+            <button type="button" class="loan-tab" data-loantype="car">
+              Car Loan
+            </button>
+            <button type="button" class="loan-tab" data-loantype="education">
+              Education Loan
+            </button>
+            <button type="button" class="loan-tab" data-loantype="personal">
+              Personal Loan
+            </button>
+          </div>
+          <div class="grid-1-2">
+            <div class="white-card">
+              <h3 id="loanTypeHeading">Home Loan EMI</h3>
+              <form id="emiForm" class="styled-form mt-8">
+                <div class="form-group">
+                  <label for="emiPrincipal">Loan Amount (₹)</label
+                  ><input
+                    type="number"
+                    id="emiPrincipal"
+                    value="1000000"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="emiRate">Annual Interest Rate (%)</label
+                  ><input
+                    type="number"
+                    id="emiRate"
+                    step="0.1"
+                    value="8.5"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="emiTenure">Duration (Months)</label
+                  ><input type="number" id="emiTenure" value="120" required />
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                  Calculate EMI
+                </button>
+              </form>
+            </div>
+            <div class="white-card">
+              <div class="kpi-grid-3">
+                <div class="stat-box">
+                  <span>Monthly EMI</span
+                  ><strong id="emiMonthlyResult">₹0</strong>
+                </div>
+                <div class="stat-box">
+                  <span>Total Interest</span
+                  ><strong id="emiInterestResult" class="text-red">₹0</strong>
+                </div>
+                <div class="stat-box">
+                  <span>Total Repayment</span
+                  ><strong id="emiTotalResult" class="text-blue">₹0</strong>
+                </div>
+              </div>
+              <div class="chart-container-sm mt-16">
+                <canvas id="emiPieChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. INVESTMENTS -->
+        <section id="page-investments" class="page">
+          <div class="grid-2">
+            <div class="white-card">
+              <h3>Fixed Deposit (FD)</h3>
+              <form id="fdForm" class="styled-form mt-8">
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label for="fdPrincipal">Deposit</label
+                    ><input
+                      type="number"
+                      id="fdPrincipal"
+                      value="25000"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="fdRate">Rate %</label
+                    ><input
+                      type="number"
+                      id="fdRate"
+                      value="7"
+                      step="0.1"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="fdYears">Years</label
+                    ><input type="number" id="fdYears" value="3" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">
+                  Calculate FD
+                </button>
+              </form>
+              <div class="calc-result-strip mt-12">
+                <div>
+                  <span>Invested</span><strong id="fdInvestedOut">₹0</strong>
+                </div>
+                <div>
+                  <span>Est. Interest</span
+                  ><strong id="fdInterestOut" class="text-green">₹0</strong>
+                </div>
+                <div>
+                  <span>Est. Maturity</span
+                  ><strong id="fdMaturityOut" class="text-blue">₹0</strong>
+                </div>
+              </div>
+            </div>
+            <div class="white-card">
+              <h3>Recurring Deposit (RD)</h3>
+              <form id="rdForm" class="styled-form mt-8">
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label for="rdMonthly">Monthly</label
+                    ><input
+                      type="number"
+                      id="rdMonthly"
+                      value="1000"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="rdRate">Rate %</label
+                    ><input
+                      type="number"
+                      id="rdRate"
+                      value="6.8"
+                      step="0.1"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="rdYears">Years</label
+                    ><input type="number" id="rdYears" value="3" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-purple btn-sm">
+                  Calculate RD
+                </button>
+              </form>
+              <div class="calc-result-strip mt-12">
+                <div>
+                  <span>Invested</span><strong id="rdInvestedOut">₹0</strong>
+                </div>
+                <div>
+                  <span>Est. Interest</span
+                  ><strong id="rdInterestOut" class="text-green">₹0</strong>
+                </div>
+                <div>
+                  <span>Est. Maturity</span
+                  ><strong id="rdMaturityOut" class="text-purple">₹0</strong>
+                </div>
+              </div>
+            </div>
+            <div class="white-card">
+              <h3>SIP Calculator</h3>
+              <form id="sipForm" class="styled-form mt-8">
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label for="sipMonthly">Monthly</label
+                    ><input
+                      type="number"
+                      id="sipMonthly"
+                      value="1500"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="sipRate">Return %</label
+                    ><input
+                      type="number"
+                      id="sipRate"
+                      value="12"
+                      step="0.5"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="sipYears">Years</label
+                    ><input type="number" id="sipYears" value="5" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-success btn-sm">
+                  Calculate SIP
+                </button>
+              </form>
+              <div class="calc-result-strip mt-12">
+                <div>
+                  <span>Invested</span><strong id="sipInvestedOut">₹0</strong>
+                </div>
+                <div>
+                  <span>Est. Gain</span
+                  ><strong id="sipInterestOut" class="text-green">₹0</strong>
+                </div>
+                <div>
+                  <span>Est. Value</span
+                  ><strong id="sipMaturityOut" class="text-blue">₹0</strong>
+                </div>
+              </div>
+            </div>
+            <div class="white-card">
+              <h3>Compound Interest</h3>
+              <form id="ciForm" class="styled-form mt-8">
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label for="ciPrincipal">Principal</label
+                    ><input
+                      type="number"
+                      id="ciPrincipal"
+                      value="10000"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="ciRate">Rate %</label
+                    ><input
+                      type="number"
+                      id="ciRate"
+                      value="8"
+                      step="0.1"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="ciYears">Years</label
+                    ><input type="number" id="ciYears" value="5" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">
+                  Calculate Compound
+                </button>
+              </form>
+              <div class="calc-result-strip mt-12">
+                <div>
+                  <span>Principal</span><strong id="ciInvestedOut">₹0</strong>
+                </div>
+                <div>
+                  <span>Compound Gain</span
+                  ><strong id="ciInterestOut" class="text-green">₹0</strong>
+                </div>
+                <div>
+                  <span>Future Value</span
+                  ><strong id="ciMaturityOut" class="text-blue">₹0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. MESSAGE ANALYZER (FINANCIAL GUARDIAN) -->
+        <section id="page-guardian" class="page">
+          <div class="page-header">
+            <div>
+              <h2>TARA Message Analyzer</h2>
+              <p class="page-subtitle">
+                Direct share/paste analyzer for Telugu, English &amp; Tanglish
+                SMS, WhatsApp, URLs, and phone numbers.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="white-card">
+              <div class="card-header-flex">
+                <h3>Shared / Pasted Message</h3>
+                <div class="action-row">
+                  <button
+                    id="pasteMessageBtn"
+                    type="button"
+                    class="btn btn-sm btn-gradient-cyan"
+                  >
+                    <i class="fa-solid fa-paste"></i> Paste Message
+                  </button>
+                  <button
+                    id="clearScamBtn"
+                    type="button"
+                    class="btn btn-sm btn-secondary"
+                  >
+                    Clear
+                  </button>
+                </div>
+              </div>
+              <form id="scamAnalyzerForm" class="styled-form mt-12">
+                <div class="form-group">
+                  <label for="scamMessageInput"
+                    >Paste or Share Message Here</label
+                  >
+                  <textarea
+                    id="scamMessageInput"
+                    rows="6"
+                    placeholder="Paste WhatsApp / SMS message here (no demo presets — test any real message)..."
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                  <i class="fa-solid fa-shield-halved"></i> Analyze Message Now
+                </button>
+              </form>
+            </div>
+
+            <div class="white-card">
+              <div class="card-header-flex">
+                <h3>Risk Score &amp; Action Guide</h3>
+                <button
+                  id="speakScamResultBtn"
+                  type="button"
+                  class="btn btn-sm btn-outline-dark hidden"
+                >
+                  <i class="fa-solid fa-volume-high"></i> Read Aloud
+                </button>
+              </div>
+              <div id="scamResultContainer">
+                <div class="empty-stage">
+                  <p>
+                    Share or paste a message and click
+                    <strong>Analyze Message Now</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. QUIZ -->
+        <section id="page-quiz" class="page">
+          <div class="page-header">
+            <h2>50-Level Digital Scam Awareness &amp; BFSI Quiz</h2>
+            <button id="restartQuizBtn" type="button" class="btn btn-danger">
+              Reset Quiz
+            </button>
+          </div>
+          <div class="white-card">
+            <div class="quiz-top-bar">
+              <div class="quiz-stat">
+                <span>Level</span><strong id="quizLevelDisplay">1 / 50</strong>
+              </div>
+              <div class="quiz-stat">
+                <span>Topic</span
+                ><strong id="quizTopicDisplay" class="text-blue"
+                  >Banking</strong
+                >
+              </div>
+              <div class="quiz-stat">
+                <span>Score</span
+                ><strong id="quizScoreDisplay" class="text-green"
+                  >0 / 50</strong
+                >
+              </div>
+              <div class="quiz-stat">
+                <span>Progress</span
+                ><strong id="quizCompletedDisplay">0%</strong>
+              </div>
+            </div>
+            <div class="progress-track mt-12">
+              <div
+                id="quizProgressBar"
+                class="progress-fill"
+                style="width: 2%"
+              ></div>
+            </div>
+            <hr class="divider" />
+            <h3 id="quizQuestionText">Loading...</h3>
+            <div id="quizOptionsList" class="quiz-options"></div>
+            <div id="quizFeedbackBox" class="quiz-feedback hidden"></div>
+            <div class="quiz-actions mt-16">
+              <button
+                id="retryQuestionBtn"
+                type="button"
+                class="btn btn-warning hidden"
+              >
+                Try Again
+              </button>
+              <button
+                id="nextLevelBtn"
+                type="button"
+                class="btn btn-primary hidden"
+              >
+                Next Level
+              </button>
+              <button
+                id="goToCertBtn"
+                type="button"
+                class="btn btn-success hidden"
+                data-goto="certificate"
+              >
+                Open Certificate
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. CERTIFICATE -->
+        <section id="page-certificate" class="page">
+          <div class="page-header">
+            <h2>Digital Scam Awareness Certificate</h2>
+            <button
+              id="printCertBtn"
+              type="button"
+              class="btn btn-primary hidden"
+            >
+              <i class="fa-solid fa-print"></i> Print Certificate
+            </button>
+          </div>
+          <div id="certLockedView" class="white-card locked-cert-card">
+            <h3>Certificate Locked</h3>
+            <p class="muted-text">
+              Completed <strong id="certProgressCount">0</strong> of
+              <strong>50</strong> levels.
+            </p>
+            <button
+              type="button"
+              class="btn btn-primary mt-12"
+              data-goto="quiz"
+            >
+              Go to Quiz
+            </button>
+          </div>
+          <div id="certUnlockedView" class="certificate-wrapper hidden">
+            <div class="certificate-sheet">
+              <div class="cert-border-outer">
+                <div class="cert-border-inner">
+                  <div class="cert-brand-name">
+                    TARA 2.0 • YOUR PERSONAL FINANCIAL GUARDIAN
+                  </div>
+                  <h2 class="cert-main-heading mt-12">
+                    CERTIFICATE OF COMPLETION
+                  </h2>
+                  <div class="cert-student-name" id="certStudentName">
+                    Yaswanth B
+                  </div>
+                  <p class="cert-body-text">
+                    Score: <strong id="certFinalScore">50 / 50</strong> · Date:
+                    <strong id="certCompletionDate">-</strong> · ID:
+                    <strong id="certUniqueId">-</strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. SETTINGS (API OPTION UNTOUCHED) -->
+        <section id="page-settings" class="page">
+          <div class="page-header">
+            <h2>Senior Citizen Accessibility &amp; Settings</h2>
+          </div>
+          <div class="grid-2">
+            <div class="white-card">
+              <h3>Profile &amp; Language</h3>
+              <form id="profileSettingsForm" class="styled-form mt-8">
+                <div class="form-group">
+                  <label for="settingsStudentName">Name</label
+                  ><input type="text" id="settingsStudentName" required />
+                </div>
+                <div class="form-group">
+                  <label for="settingsLanguage">Language</label>
+                  <select id="settingsLanguage">
+                    <option value="en">English</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Save Settings
+                </button>
+              </form>
+            </div>
+            <div class="white-card">
+              <h3>Senior Citizen Mode</h3>
+              <div class="accessibility-toggles mt-8">
+                <label class="toggle-row"
+                  ><span
+                    ><strong
+                      >Senior Mode (Clean Dashboard + Big UI)</strong
+                    ></span
+                  ><input type="checkbox" id="accMasterToggle"
+                /></label>
+                <label class="toggle-row"
+                  ><span>Bigger Text</span
+                  ><input type="checkbox" id="accLargeTextToggle"
+                /></label>
+                <label class="toggle-row"
+                  ><span>Bigger Buttons</span
+                  ><input type="checkbox" id="accLargeButtonsToggle"
+                /></label>
+                <label class="toggle-row"
+                  ><span>High Contrast</span
+                  ><input type="checkbox" id="accHighContrastToggle"
+                /></label>
+              </div>
+              <div class="btn-pair mt-12">
+                <button
+                  id="testVoiceEnBtn"
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                >
+                  Test Voice (EN)
+                </button>
+                <button
+                  id="testVoiceTeBtn"
+                  type="button"
+                  class="btn btn-purple btn-sm"
+                >
+                  వాయిస్ టెస్ట్ (TE)
+                </button>
+                <button
+                  id="resetAllDataBtn"
+                  type="button"
+                  class="btn btn-danger btn-sm"
+                >
+                  Reset Demo Data
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFESSIONAL STATE-LEVEL FOOTER -->
+        <footer class="tara-footer">
+          <div class="footer-left">
+            <span class="footer-tag"
+              >PROJECT CREATOR · STATE LEVEL EXHIBITION</span
+            >
+            <h3 class="footer-name">Yaswanth Boddu</h3>
+            <p>10<sup>th</sup> class</p>
+            <p>ZPHS<sup>+</sup> NAGAYALANKA</p>
+            <p>2026-2027 Batch</p>
+            <p>Krishna District</p>
+            <p>ANDHRAPRADESH</p>
+          </div>
+          <div class="footer-right">
+            <div class="scanner-slot" id="footerScannerSlot">
+              <div class="scanner-frame" id="scannerFrameBox">
+                <i class="fa-solid fa-qrcode"></i>
+                <strong>Live Demo QR / Scanner</strong>
+                <span>Click to upload scanner / QR image</span>
+                <input
+                  type="file"
+                  id="scannerUploadInput"
+                  accept="image/*"
+                  hidden
+                />
+              </div>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- FLOATING ROBOT ASSISTANT (EVERY PAGE) -->
+    <button
+      id="floatingRobotBtn"
+      type="button"
+      class="floating-robot-btn"
+      aria-label="TARA Robot Assistant"
+    >
+      <i class="fa-solid fa-robot"></i>
+      <span>TARA AI</span>
+    </button>
+
+    <div id="floatingRobotPanel" class="floating-robot-panel hidden">
+      <div class="robot-panel-header">
+        <div>
+          <strong><i class="fa-solid fa-robot"></i> TARA Fast AI</strong>
+          <small id="robotSpeedBadge">Ultra-Fast Mode</small>
+        </div>
+        <div class="action-row">
+          <button
+            id="clearRobotChatBtn"
+            type="button"
+            class="btn btn-xs btn-danger"
+            title="Delete Chat"
+          >
+            <i class="fa-solid fa-trash"></i> Delete
+          </button>
+          <button
+            id="closeRobotPanelBtn"
+            type="button"
+            class="icon-btn"
+            aria-label="Close"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div id="robotMessagesBox" class="robot-messages-box"></div>
+      <form id="robotChatForm" class="robot-input-bar">
+        <button
+          id="robotVoiceBtn"
+          type="button"
+          class="btn btn-sm btn-outline-dark"
+          title="Speak"
+        >
+          <i class="fa-solid fa-microphone"></i>
+        </button>
+        <input
+          id="robotChatInput"
+          type="text"
+          placeholder="Ask fast (EMI, UPI, 1930, Scam)..."
+          required
+        />
+        <button type="submit" class="btn btn-sm btn-primary">Go</button>
+      </form>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "TARA 2.0 – Your Personal Financial Guardian",
+  "short_name": "TARA 2.0",
+  "description": "LEARN TODAY • SECURE TOMORROW — Educational personal finance, budgeting, loan/EMI calculators, scam awareness, and 50-level BFSI quiz.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060b19",
+  "theme_color": "#070d1f",
+  "orientation": "portrait-primary",
+  "share_target": {
+    "action": "./index.html",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%230a1633'/><path d='M96 24L36 51v45c0 40.5 25.5 78 60 90 34.5-12 60-49.5 60-90V51L96 24z' fill='%2300f0ff'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='96' fill='%230a1633'/><path d='M256 64L96 136v120c0 108 68 208 160 240 92-32 160-132 160-240V136L256 64z' fill='%2300f0ff'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
